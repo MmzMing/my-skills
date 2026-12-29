@@ -1,17 +1,17 @@
 ---
 name: blog
-description: 全流程博客写作引擎：14 个中文内容模板、100 分质量评分、SEO 校验、AI 引用就绪审计与去 AI 味改写。覆盖写作、改写、更新、选题策划、简报、大纲、事实核查、品牌与风格档案（BRAND.md/VOICE.md）、分析、结构化数据、多平台分发与站点审计。当用户要求创建、改写、更新、核查、分析、规划博客或技术文章，初始化或更新博客的品牌与风格档案，或调用 /blog 子命令时使用；不要因无关的编码、主题调试、数据库、日志分析或名词解释请求中出现 blog 字样而触发。
+description: 全流程博客写作引擎：14 个中文内容模板、100 分质量评分、SEO 校验、AI 引用就绪审计与去 AI 味（脚本检测 + 语义判读 + 确认后改写 + 复测对比）。覆盖写作、改写、更新、选题策划、简报、大纲、事实核查、品牌与风格档案（BRAND.md/VOICE.md）、分析、结构化数据、多平台分发与站点审计。当用户要求创建、改写、更新、核查、分析、规划博客或技术文章，初始化或更新博客的品牌与风格档案，或调用 /blog 子命令时使用；不要因无关的编码、主题调试、数据库、日志分析或名词解释请求中出现 blog 字样而触发。
 license: MIT
 metadata:
   author: AgriciDaniel
   version: "3.0.0"
 user-invocable: true
-argument-hint: "[write|rewrite|update|analyze|brief|outline|brand|calendar|strategy|seo-check|geo|schema|repurpose|factcheck|audit] [主题或文件]"
+argument-hint: "[write|rewrite|deai|update|analyze|brief|outline|brand|calendar|strategy|seo-check|geo|schema|repurpose|factcheck|audit] [主题或文件]"
 ---
 
 # Blog：面向搜索排名与 AI 引用的内容引擎
 
-自包含的博客写作技能：不依赖外部子技能、代理或脚本，全部流程由模型按本文件与 `references/`、`templates/` 完成。所有路径均相对本技能根目录（如 `references/content-rules.md`、`templates/tutorial.md`），执行前解析为绝对路径。
+自包含的博客写作技能：不依赖外部子技能或代理；除去 AI 味检测脚本（`scripts/`，纯 Python 标准库）外，全部流程由模型按本文件与 `references/`、`templates/` 完成。所有路径均相对本技能根目录（如 `references/content-rules.md`、`templates/tutorial.md`、`scripts/detect.py`），执行前解析为绝对路径。
 
 以 Google 搜索基础指南和有证据支持的 AI 引用实践为准：时效性与本地评分都不能证明排名或引用结果。涉及具名 Google 更新时，先读 `references/google-landscape-2026.md`。
 
@@ -21,8 +21,9 @@ argument-hint: "[write|rewrite|update|analyze|brief|outline|brand|calendar|strat
 
 | 用户意图 | 工作流 | 主要参考 |
 |---|---|---|
-| write / 写博客 | 选模板 → 调研 → 大纲 → 起草 → 去 AI 味 → 交付自检 | content-templates.md、content-rules.md |
-| rewrite / update / 改写、更新 | 只读审计与基线评分 → 计划经用户确认 → 调研补证 → 在副本上改写（保留有效内容）→ 去 AI 味 → 复检不低于基线分 → 备份后写回 | rewrite.md、quality-scoring.md、ai-slop-detection.md |
+| write / 写博客 | 选模板 → 调研 → 大纲 → 起草 → 去 AI 味 → 交付自检 | content-templates.md、content-rules.md、DEAI.md |
+| rewrite / update / 改写、更新 | 只读审计与基线评分 → 计划经用户确认 → 调研补证 → 在副本上改写（保留有效内容）→ 去 AI 味 → 复检不低于基线分 → 备份后写回 | rewrite.md、quality-scoring.md、DEAI.md |
+| deai / 去 AI 味 | 脚本检测 → 语义层判读 → 改前报告并等待用户回复 → 按白名单改写 → 复测与前后对比报告 | DEAI.md、DETECT.md、semantic-criteria.md |
 | analyze / 评分 | 单篇（或整目录）0-100 五类评分 + P0-P3 问题清单 + 优先修复项 | quality-scoring.md、editorial-heuristics.md |
 | seo-check / SEO 校验 | 成稿后页面级 SEO 通过/失败清单 | seo-check.md |
 | geo / aeo / AI 引用审计 | AI 引用就绪审计（0-100 内部启发式分 + 分平台建议） | geo-audit.md |
@@ -75,7 +76,7 @@ FLOW 证据模型的完整映射见 `references/flow-alignment.md`：关键论�
 2. **调研与证据**：来源分级 Tier 1-3；执行下方证据门；时效性话题先搜索核实。
 3. **大纲 → 起草**：按模板结构写作，使用中文标记（见模板系统）；结论先行。来自 brief/outline 的已确认简报或大纲（`references/brief-outline.md`）作为结构依据。
 4. **解析标记**：所有 `[配图]`、`[图表]`、`[内链]`、`[数据]` 标记替换为真实内容或删除，成稿不得残留任何标记。
-5. **去 AI 味**：按 `references/ai-slop-detection.md` 先逐条对照 AI 腔清单（14 项），再过两层检查与七大中文指纹；技术准确性、数据、引用出处一个都不能动。
+5. **去 AI 味**：按 `DEAI.md` 的三层流程执行：先运行 `scripts/detect.py <文件> --json` 完成脚本检测，并做语义层判读（`references/semantic-criteria.md`）；向用户交付改前检测报告并等待回复（唯一改前确认点，回复前不得改写）；用户回复后按白名单规则改写，再复测并用 `scripts/report.py` 生成前后对比报告。技术准确性、数据、引用出处一个都不能动。
 6. **交付自检**：按 `references/blog-delivery-contract.md` 过五关；评分 ≥90 且零 P0；任何修改后重新自检；最多 3 轮失败修复，仍不过则向用户报告诊断而非交付半成品。
 7. **交付**：统一元数据 + 正文；按需附 SEO 校验报告（`references/seo-check.md`）与 AI 引用审计（`references/geo-audit.md`）。
 
@@ -160,9 +161,9 @@ draft: [true或者false，除非确定是true，否则默认false]
 
 ## 去 AI 味与语言规范
 
-- **语言规范**（数据替代形容词、主动语态、短句、词汇替换表、数字与单位规范）：`references/content-rules.md`。
-- **去 AI 味**（AI 腔清单 14 项逐条对照 + 两层检查 + 七大中文指纹 + 格式腔 + 检查流程）：`references/ai-slop-detection.md`。用于改写 AI 初稿与自查稿件；不推断作者身份，不影响 100 分评分，不作为交付阻塞项。
-- 中文稿件默认中文写作；英文触发词清单仅用于英文稿件。
+- **去 AI 味工作流**：`DEAI.md`。顺序固定：脚本检测（`scripts/detect.py`，改前带 `--json` 存档）→ 语义层判读（`references/semantic-criteria.md` 封闭判据）→ 向用户交付改前检测报告并等待回复 → 按白名单规则最小改动改写 → 复测并用 `scripts/report.py` 生成前后对比报告。检测协议与分级（A/B/C/H/X/F）见 `DETECT.md`，研究依据见 `RESEARCH.md`，完整案例见 `examples/agent-memory-case/`。
+- **硬边界**：改前报告是唯一确认点，收到用户回复前不得改写正文；X 级已否决特征永不改；C 级整篇分布指标默认只报告不改；H 级比喻、暗喻、拟人只列人审清单，不评级不给意见；每处改动要能对应方案项与规则编号，实词、限定词、结构一律守恒。不推断作者身份，不影响 100 分评分口径。
+- **语言规范**（数据替代形容词、主动语态、短句、词汇替换表、数字与单位规范）：`references/content-rules.md`。`BRAND.md`/`VOICE.md` 是去 AI 味改写的风格参考，冲突时以风格文档为准（`DEAI.md` 改写原则第 5 条）。
 
 ## 数据安全（不可信数据契约）
 
@@ -178,7 +179,12 @@ draft: [true或者false，除非确定是true，否则默认false]
 | references/content-templates.md | 14 模板索引、选择指南、标记语法、元数据规范 |
 | references/quality-scoring.md | 100 分五类评分与阈值表（唯一来源） |
 | references/editorial-heuristics.md | 10 项编辑启发式，0-4 分 + P0-P3 严重度 |
-| references/ai-slop-detection.md | 去 AI 味：AI 腔清单、两层检查与七大中文指纹 |
+| DEAI.md | 去 AI 味完整工作流：三层检测、改前报告、白名单改写、复测对比 |
+| DETECT.md | 去 AI 味检测协议与分级依据（A/B/C/H/X/F） |
+| references/semantic-criteria.md | 语义层四项判据与汇总口径 |
+| RESEARCH.md | 去 AI 味规则的两轮实测依据与被推翻的预设 |
+| examples/agent-memory-case/ | 去 AI 味完整案例：原稿 → 改前检测与建议 → 改后全文 → 左右对照 → 复测结论 |
+| scripts/ | 去 AI 味脚本（Python 标准库）：detect.py、report.py |
 | references/seo-check.md | 成稿后 SEO 校验清单与报告格式 |
 | references/geo-audit.md | AI 引用就绪审计流程与报告格式 |
 | references/blog-delivery-contract.md | 交付自检五关与修复循环 |
@@ -210,7 +216,7 @@ draft: [true或者false，除非确定是true，否则默认false]
 - [ ] 所有事实性数据有来源且可核实；无法核实的已删除或替换；无编造经历/测试/引言
 - [ ] 标题层级 H1→H2→H3 不跳级，全文仅一个 H1；标题与正文一致
 - [ ] 重要小节结论先行；段落节奏适配读者；无凑字数内容
-- [ ] 去 AI 味检查完成：AI 腔清单 14 项逐条对照（开场/结尾套话、客套话、对比/递进句式、硬凑三个、设问自答、宣传腔形容词、黑话、破折号、翻译腔、过度含糊、感叹号/emoji、过度格式化）；破折号全文≤2 处、"不是X而是Y"≤1 处；七大指纹与相邻小节结构、格式腔已查
+- [ ] 去 AI 味按 `DEAI.md` 完成：脚本检测与语义层判读已跑；改前检测报告已交用户并获回复（唯一改前确认点）；改写只动确认方案内的 A/B/语义层/F 局部命中，每处改动可对应规则编号；复测与前后对比报告已交付；X 级未误改，C/H 默认保留
 - [ ] 图片全部有描述性 alt；图表类型适配数据且 id 唯一
 - [ ] 内链 3-10 个（评分口径；支柱页上限等例外见 internal-linking.md 与 quality-scoring.md）、锚文本描述性、无重复 URL、无死胡同；外链 Tier 1-3
 - [ ] SEO 校验通过（seo-check.md）：标题、描述、canonical、OG、结构化数据与可见内容一致

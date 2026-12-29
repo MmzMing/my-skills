@@ -211,20 +211,6 @@ word-count interval.
 
 ## Project Style Diagnostics
 
-### Configured Style-List Terms
-The following terms may be flagged for manual voice review. Their presence does
-not identify AI authorship, violate Google policy, or change the score:
-
-delve, tapestry, multifaceted, testament, pivotal, robust, cutting-edge,
-furthermore, indeed, moreover, utilize, leverage, comprehensive, landscape,
-crucial, foster, illuminate, underscore, embark, endeavor, facilitate,
-paramount, nuanced, intricate, meticulous, realm
-
-### Em Dashes (Project Style)
-NEVER use the em dash character, U+2014, in blog content. Replace it with
-commas, hyphens, colons, or periods. Split sentences when a long dash was used
-to join two independent clauses.
-
 ### Passive Voice (Optional Project Diagnostic)
 Review passive-voice clusters when active voice would make a sentence clearer.
 Passive voice can be correct, so there is no universal threshold. This
@@ -349,9 +335,9 @@ Study: Name the paper, institution, and year. Quote: Use quotation marks with sp
 
 ---
 
-## 语言规范（中文稿件，来自 tech-blog）
+## 语言规范（中文稿件）
 
-逐条自检见 `ai-slop-detection.md` 的 AI 腔清单（14 项：开场/结尾套话、客套话、对比/递进句式、硬凑三个、设问自答、宣传腔形容词、黑话、破折号、翻译腔、过度含糊、感叹号/emoji、过度格式化）。
+去 AI 味检查按 `DEAI.md` 的完整流程执行（脚本检测 → 语义层判读 → 改前报告 → 用户确认后改写 → 复测对比）；本节的语言规范只服务写作期措辞，不替代检测流程。
 
 ### 数据原则
 
@@ -380,7 +366,6 @@ Study: Name the paper, institution, and year. Quote: Use quotation marks with sp
 | 坦白说、说实话、老实说 | （删除，直接陈述结论） | 引导词不增加信息量 |
 | 这不是小问题 | 此为关键瓶颈 / 此风险影响 P0 指标 | 量化或定级 |
 | 这是大问题 | 此处存在 [具体影响] | 说清楚大在哪里 |
-| 为什么不直接用 X？ | 未选 X 的原因：... | 反问句改陈述句 |
 | 这事 / 这玩意 | 本项目 / 该方案 / 此设计 | 指代明确 |
 | 搞定 / 弄好 | 完成 / 实现 / 交付 | — |
 | 我们觉得 / 我们认为 | 数据表明 / 基准测试显示 / 评估结论为 | 用证据替代主观判断 |
@@ -395,16 +380,11 @@ Study: Name the paper, institution, and year. Quote: Use quotation marks with sp
 | 充分调研和分析 | 调研了 X 个方案，对比维度为... | 说清楚调研了什么 |
 | 完善和优化 / 研究探索 | 选一个：完善 / 优化 / 研究 / 探索 | 删掉冗余的近义词堆叠 |
 | 强大 / 灵活 / 无缝 / 全面 / 极致 / 优雅 / 轻松 / 一站式 | 具体事实（指标、场景、对比），没有事实就删 | 宣传腔形容词 |
-| 赋能 / 抓手 / 闭环 / 沉淀 / 对齐 / 颗粒度 / 底层逻辑 / 范式 / 打通 | 白话等价表述；代码或业务正式名称（如"调用链路"）保留 | 黑话 |
-| 进行优化 / 进行了验证 | 优化 / 验证了 | 翻译腔：直接用动词 |
-| 通过……的方式 / 作为一个…… | 用…… / 删掉或改具体身份说明 | 翻译腔 |
 | 希望对你有帮助 / 如有问题欢迎交流 | （删除） | 客套话不增加信息 |
 
 ### 句式原则
 
 - **短句优先**：一句话一个意思。超过 35 字的句子，考虑拆分
-- **并列结构对称**：三点并列，每点格式一致（同为动词开头或同为名词开头）
-- **技术稿禁用反问句**：反问句是博客说服技巧，技术文档用陈述句
 - **技术稿段落不超过 5 句**：工程师阅读密度高，段落过长影响查阅效率；博客段落按上文段落规则判断
 
 ### 数字和单位规范
@@ -460,8 +440,6 @@ Study: Name the paper, institution, and year. Quote: Use quotation marks with sp
 - 目标只写方向，没有衡量方法
 - 技术选型只说结论，不说为什么没选备选方案
 - 只写优点，不写局限和已知问题
-
-措辞禁区（弱化词、模糊词、堆砌词、口语遗留）见 `ai-slop-detection.md` 第一层。
 
 ## 格式与图示规范
 

@@ -1,6 +1,6 @@
 # GEO 审计：AI 引用就绪度
 
-评估单篇博客被 AI 系统引用的就绪度，覆盖 ChatGPT、Perplexity、Claude、Gemini、Copilot、You.com、Google AI Overviews 与 Google AI Mode，作为一个 SEO 工作流而非独立学科。输出 0-100 内部 AI 引用就绪启发式分与分平台建议。**该分数不是被引用的校准概率，不作任何引用承诺。** 本文件由原 blog-geo 技能融合而来，通过 `/blog geo <文件>` 或主技能路由调用。
+评估单篇博客被 AI 系统引用的就绪度，覆盖 ChatGPT、Perplexity、Claude、Gemini、Copilot、You.com、Google AI Overviews 与 Google AI Mode，作为一个 SEO 工作流而非独立学科。输出 0-100 内部 AI 引用就绪启发式分与分平台建议。**该分数不是被引用的校准概率，不作任何引用承诺。** 通过 `/blog geo <文件>` 或主技能路由调用。
 
 Google 指南（Search Central《Optimizing for generative AI features》，https://developers.google.com/search/docs/fundamentals/ai-optimization-guide ，2026-05-15 发布，页面更新于 2026-07-10，2026-10-12 抓取）把生成式 AI 优化定位为 SEO：Google 可见性不需要特殊标记、AI 文本文件、llms.txt、分块或独立 GEO/AEO 玩法；页面必须可索引且可出摘要。GEO/AEO 仅作简称使用。
 

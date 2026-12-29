@@ -2,9 +2,7 @@
 
 A reader has finite working memory. A blog post that introduces too many new concepts, named entities, or numeric claims in too short a span will lose them. Most readability scores (Flesch, Gunning Fog) measure surface-level prose difficulty; this reference adds the dimension they miss: **how much the reader must actively hold to follow a section**.
 
-对长篇 B2B 文章（1,500 字以上）做认知负荷评估，按小节产出负荷热力图。本技能不含脚本，按下方指标逐节手动估算。
-
-Adapted from the impeccable plugin's UI cognitive-load reference (Paul Bakaus, Apache 2.0).
+对长篇 B2B 文章（1,500 字以上）做认知负荷评估，按小节产出负荷热力图。认知负荷评估不使用脚本，按下方指标逐节手动估算。
 
 ---
 
@@ -132,9 +130,3 @@ Run it on:
 - Technical tutorials and how-to content
 - Data-research posts with multiple findings
 - B2B comparison and case-study content over 2,000 words
-
----
-
-## Attribution
-
-The three-load model (intrinsic, extraneous, germane) and the four-item working-memory ceiling come from cognitive-load theory (Sweller; Cowan 2001). The application of this model to design quality comes from the impeccable plugin v3.1.1 (Paul Bakaus, Apache 2.0, https://github.com/pbakaus/impeccable). This reference adapts the framework from UI ergonomics to editorial ergonomics: where impeccable measures items-per-screen, this measures concepts-per-section.

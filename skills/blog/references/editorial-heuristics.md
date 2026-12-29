@@ -2,8 +2,6 @@
 
 The 100-point system in `quality-scoring.md` (sibling file) tells you a post scores 78. This ordinal rubric tells you **which sections are P0 blockers and which are P3 polish**. Complementary, not competing; run both for actionable review.
 
-Adapted from Nielsen's 10 Usability Heuristics via the impeccable plugin (Paul Bakaus, Apache 2.0). Original scores UI; this version scores editorial.
-
 ## Scoring scale + severity tags
 
 | Score | Meaning | Severity tag | When to assign |
@@ -210,7 +208,3 @@ Even the best post is one node in a knowledge graph.
 ```
 
 Ordinal score is independent of the 100-point system. Both can run on the same post; cross-checking surfaces inconsistencies (a 78/100 with three P0s means the 100-point system is missing a load-bearing failure mode).
-
-## Attribution
-
-Adapts Nielsen's 10 Usability Heuristics (Jakob Nielsen, NN/g, 1994 revised 2020) via the impeccable plugin's `heuristics-scoring.md` (Paul Bakaus, Apache 2.0, https://github.com/pbakaus/impeccable). The 0 to 4 ordinal scale, P0 to P3 severity, and per-dimension tables come from the impeccable adaptation. The 10 heuristics are translated from UI ergonomics to editorial ergonomics; see the Nielsen-mapping table above.

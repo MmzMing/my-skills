@@ -2,8 +2,7 @@
 
 This skill already enforces source-tier hygiene (Tier 1 to 3), source fidelity,
 and claim-appropriate provenance. This reference adds four research-discipline
-layers adapted from `last30days-skill` (Matt Van Horn, MIT,
-https://github.com/mvanhorn/last30days-skill):
+layers:
 
 1. A **5-dimension quality rubric** for scoring research outputs
 2. **Topic pre-flight checks** for catching keyword-trap topics before search burns time
@@ -24,7 +23,7 @@ https://github.com/mvanhorn/last30days-skill):
 | Specificity | 25 | Named entities, exact numbers, dates beat general phrasing. "$47B Q3 2025 revenue" beats "tens of billions in revenue." Specific subreddit names, X handles, GitHub repos beat "the community says." |
 | Coverage | 20 | At least two independent sources per load-bearing claim. At least two perspectives represented (proponent + critic, vendor + customer, expert + practitioner). Single-source dependency on a load-bearing claim is a failure. |
 | Actionability | 15 | The reader can do something concrete with this. "Use X library, version Y, this way" beats "consider modern frameworks." Includes commands, configs, decision criteria, or a clear yes/no. |
-| Format compliance | 10 | Research synthesis uses citations inline as `[name](url)` per `synthesis-contract.md`. No duplicate trailing Sources block when inline citations are present. Publishable drafts may include retrieval notes when they identify a changeable or undated source or change interpretation. No invented titles. No em-dashes. No raw-cluster dumps. |
+| Format compliance | 10 | Research synthesis uses citations inline as `[name](url)` per `synthesis-contract.md`. No duplicate trailing Sources block when inline citations are present. Publishable drafts may include retrieval notes when they identify a changeable or undated source or change interpretation. No invented titles. No raw-cluster dumps. |
 
 ### Scoring procedure
 
@@ -192,9 +191,3 @@ Floor satisfied: 2 sources within 30d (need >=2). PASS.
 ```
 
 If the floor is not satisfied, the research output is incomplete. The agent should either find more recent sources or explicitly reclassify the topic as evergreen.
-
----
-
-## Attribution
-
-The 5-dimension quality rubric, the four keyword-trap classes (demographic shopping, numeric trap, overly-literal phrase, generic single-noun), the named-entity decomposition pattern, the cross-source clustering procedure, and the freshness floor concept are adapted from `last30days-skill` v3.2.1 (Matt Van Horn, MIT, https://github.com/mvanhorn/last30days-skill). The original applies them to multi-platform discourse retrieval (Reddit / X / YouTube / TikTok / HN / Polymarket). This reference adapts the same mental models to general blog research, API-free, applied as prompt discipline by the research, brief and outline workflows.

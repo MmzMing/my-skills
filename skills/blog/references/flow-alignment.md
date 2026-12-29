@@ -4,7 +4,7 @@
 
 ## 1. What FLOW is and why this skill adopted it
 
-FLOW is an evidence-led 2026-search operating model published at `github.com/AgriciDaniel/flow` (CC BY 4.0 prompt content, MIT code), authored by Daniel Agrici. It treats modern discovery as a multi-surface system rather than a single SERP, and it encourages traceable support for material public claims. 上游 claude-blog 自 v2.1.0 起通过 `blog-flow` 子技能（v1.7.0 引入）与本对齐文档采用 FLOW。本技能不依赖子技能，只保留本对齐文档，用它约束规划、写作、优化与审计各工作流。FLOW provides the principles and prompts; this skill provides the workflow that applies them.
+FLOW is an evidence-led 2026-search operating model published at `github.com/AgriciDaniel/flow`. It treats modern discovery as a multi-surface system rather than a single SERP, and it encourages traceable support for material public claims. 本技能用它约束规划、写作、优化与审计各工作流。FLOW provides the principles and prompts; this skill provides the workflow that applies them.
 
 ## 2. Evidence records in this skill
 
@@ -43,7 +43,7 @@ In 2026 a query reaches a buyer through 5 parallel surfaces, often without a sit
 | Optimize | rewrite、seo-check、geo、schema、audit、factcheck | CTR 审计、证据质量跟进、AI 可见性、schema、PAA 改写、技术审计 |
 | Win | audit、repurpose、analyze | BOFU 页面简报、转化审计、双表面记分卡 |
 
-Leverage（站外权威）与 Local（本地商家）阶段不在本技能范围内：站外分发见 `distribution-playbook.md`，本地 SEO 交给专门工具。上游 FLOW 仓库（github.com/AgriciDaniel/flow，CC BY 4.0）提供原始提示词，需要时按来源核实后使用。
+Leverage（站外权威）与 Local（本地商家）阶段不在本技能范围内：站外分发见 `distribution-playbook.md`，本地 SEO 交给专门工具。原始提示词见 github.com/AgriciDaniel/flow，需要时按来源核实后使用。
 
 ## 5. What this skill adds beyond FLOW
 
@@ -59,6 +59,6 @@ These additions implement the FLOW principles in production tooling; they do not
 ## 6. When to consult this doc vs. the synced FLOW source
 
 - 本文件（`flow-alignment.md`）：用户问"本技能对 AI 引用/证据/表面做什么"时加载，给出工作流层面的回答。
-- 上游 FLOW 源（github.com/AgriciDaniel/flow）：应用具体 FLOW 提示词或逐字引用框架时抓取核实。任何引用须遵守 CC BY 4.0 归属。本技能不附带同步副本。
+- FLOW 源（github.com/AgriciDaniel/flow）：应用具体 FLOW 提示词或逐字引用框架时抓取核实。本技能不附带同步副本。
 
-Last updated 2026-12-05 for blog v3.0.0（自包含版；本对齐文档派生自 claude-blog v2.1.0）。
+Last updated 2026-12-05.

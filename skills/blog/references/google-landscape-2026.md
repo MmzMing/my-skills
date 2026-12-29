@@ -1,7 +1,7 @@
 # Google Search Landscape 2026
 
 Verified against Google-owned sources on 2026-12-02. This file is the single
-source of truth (本技能不含脚本与 `data/` 台账文件，按文末 Refresh Procedure 人工刷新). This reference contains only
+source of truth (本技能不含该台账的刷新脚本与 `data/` 台账文件，按文末 Refresh Procedure 人工刷新). This reference contains only
 Google-confirmed events, documented product behavior, and explicit operational
 inferences. It intentionally excludes unsourced market-share, CTR, recovery,
 winner, and penalty claims.
@@ -353,7 +353,7 @@ Sources:
 
 ## Refresh Procedure
 
-维护者手动步骤（本技能不含脚本与台账文件，按以下纪律人工刷新本参考）：
+维护者手动步骤（本技能不含该台账的刷新脚本与台账文件，按以下纪律人工刷新本参考）：
 
 1. 逐条复核本文件引用的官方来源是否有新日期或内容变更。
 2. 只添加被引用来源直接支持的论断。

@@ -1,8 +1,6 @@
-# Synthesis Contract: 6 LAWs for Research-Synthesis Output
+# Synthesis Contract: 5 LAWs for Research-Synthesis Output
 
-当调研、brief、outline 或任何产出研究综合文字的工作流输出综合 prose（简报、"大家在说什么"摘要、竞争格局）时，适用这六条规则。它们大多是对本技能已隐含执行要求的成文化，另加几条填补真实缺口。
-
-Adapted from `last30days-skill` v3.2.1 (Matt Van Horn, MIT). The upstream has 8 LAWs; LAW 5 (engine-footer pass-through) and LAW 7 (--plan flag) are last30days-specific runtime concerns and are not ported.
+当调研、brief、outline 或任何产出研究综合文字的工作流输出综合 prose（简报、"大家在说什么"摘要、竞争格局）时，适用这五条规则。它们大多是对本技能已隐含执行要求的成文化，另加几条填补真实缺口。
 
 ---
 
@@ -37,19 +35,7 @@ Never cite a source with a title you did not see in the source itself. If the SE
 
 ---
 
-## LAW 3: No em-dashes or en-dashes
-
-Use ` - ` (hyphen surrounded by spaces) or punctuation (period, comma, semicolon, colon, parentheses) instead of U+2014, U+2013, or ` -- `. This applies to synthesis body, headline separators, and bullet lead-ins.
-
-**Why this is a real rule**: em-dashes are the single most reliable AI-slop tell. This skill's de-AI-flavor check (`ai-slop-detection.md`) already flags them; the LAW codifies it as a synthesis-output contract.
-
-**Exception**: quoted content where the source literally used an em-dash. Preserve the source's punctuation in quotes.
-
-**To verify**, grep your output for U+2014, U+2013, and ` -- ` (double hyphen with spaces). All three should be zero.
-
----
-
-## LAW 4: No raw ranked clusters or score tuples in synthesis body
+## LAW 3: No raw ranked clusters or score tuples in synthesis body
 
 When research produces ranked clusters or scored evidence (e.g. `### 1. Topic X (score 45, 3 items, sources: Reddit/Twitter)`), those are raw evidence for YOU to read. They are not synthesis output. Transform them into prose paragraphs.
 
@@ -64,7 +50,7 @@ is a raw-dump, not synthesis. Stop and regenerate.
 
 ---
 
-## LAW 5: Every citation is an inline markdown link `[name](url)`
+## LAW 4: Every citation is an inline markdown link `[name](url)`
 
 In synthesis prose, every cited @handle, subreddit, publication, YouTube channel, person, or organization is wrapped as `[name](url)` at first mention. Never:
 - A raw URL string: `per https://www.example.com/path/...`
@@ -84,7 +70,7 @@ In synthesis prose, every cited @handle, subreddit, publication, YouTube channel
 
 ---
 
-## LAW 6: Synthesize discrete claims, not topic surveys
+## LAW 5: Synthesize discrete claims, not topic surveys
 
 A synthesis paragraph should make a specific, citable claim and ground it in a source. It should not survey the topic.
 
@@ -102,14 +88,8 @@ The difference: the good version names a number, names a source, says what the s
 
 ## How this contract is applied
 
-brief / outline / strategy 工作流：在综合开始时加载本参考，输出前跑完六项自检。委派调研子任务时，把六法则内联进任务说明。
+brief / outline / strategy 工作流：在综合开始时加载本参考，输出前跑完五项自检。委派调研子任务时，把五法则内联进任务说明。
 
-write / rewrite 工作流：把研究综合内容织入博客时，综合类小节受本契约约束。解释性而非综合性的小节有更多自由度（例如可以用 H2 标题，上游 last30days 的 LAW 4 在其特定输出形态中禁止）。
+write / rewrite 工作流：把研究综合内容织入博客时，综合类小节受本契约约束。解释性而非综合性的小节有更多自由度（例如可以用 H2 标题）。
 
-内容评审：本契约独立于编辑启发式（`editorial-heuristics.md`）与去 AI 味检测（`ai-slop-detection.md`）。综合密集的内容三者都要跑。
-
----
-
-## Attribution
-
-The 6 LAWs above are adapted from `last30days-skill` v3.2.1's VOICE CONTRACT LAW section (Matt Van Horn, MIT, https://github.com/mvanhorn/last30days-skill). The upstream defines 8 LAWs total; LAWs 5 and 7 are runtime concerns specific to the last30days engine and are not ported. The 6 portable LAWs are re-grounded for this skill's general blog-research synthesis use case.
+内容评审：本契约独立于编辑启发式（`editorial-heuristics.md`）与去 AI 味工作流（`DEAI.md`）。综合密集的内容两者都要跑。
